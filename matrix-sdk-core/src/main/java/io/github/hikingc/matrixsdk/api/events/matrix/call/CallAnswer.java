@@ -39,6 +39,10 @@ public record CallAnswer(
     @JsonProperty(required = true) Answer answer,
     @Nullable Map<String, StreamMetadata> sdp_stream_metadata)
     implements MessageEventContent, CallEvent {
+  public CallAnswer {
+    if (sdp_stream_metadata != null) sdp_stream_metadata = Map.copyOf(sdp_stream_metadata);
+  }
+
   /// A session descriptor for [CallAnswer#answer()]
   ///
   /// @param sdp the SDP text of the session description.

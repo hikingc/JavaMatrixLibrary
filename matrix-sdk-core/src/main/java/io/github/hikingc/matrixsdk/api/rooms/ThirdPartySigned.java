@@ -3,6 +3,7 @@ package io.github.hikingc.matrixsdk.api.rooms;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.hikingc.matrixsdk.api.identifiers.UserID;
 import java.util.Map;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.NullMarked;
 
 /// Holds information to supply the server and verify a
@@ -17,4 +18,10 @@ public record ThirdPartySigned(
     @JsonProperty(required = true) UserID mxid,
     @JsonProperty(required = true) UserID sender,
     @JsonProperty(required = true) Map<String, Map<String, String>> signatures,
-    @JsonProperty(required = true) String token) {}
+    @JsonProperty(required = true) String token) {
+  public ThirdPartySigned {
+    signatures =
+        signatures.entrySet().stream()
+            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, e -> Map.copyOf(e.getValue())));
+  }
+}

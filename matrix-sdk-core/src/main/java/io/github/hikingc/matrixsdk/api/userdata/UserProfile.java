@@ -29,6 +29,10 @@ import java.util.Map;
 /// @param additionalFields additional profile fields.
 public record UserProfile(
     URI avatarUrl, String displayName, String mTz, Map<String, Object> additionalFields) {
+  public UserProfile {
+    if (additionalFields != null) additionalFields = Map.copyOf(additionalFields);
+  }
+
   /// Deserialization helper to accommodate additional unknown fields.
   ///
   /// @param raw input key-values from a response.
@@ -43,6 +47,6 @@ public record UserProfile(
     String displayName = (String) copy.remove("displayname");
     String mTz = (String) copy.remove("m.tz");
 
-    return new UserProfile(avatarUrl, displayName, mTz, Map.copyOf(copy));
+    return new UserProfile(avatarUrl, displayName, mTz, copy);
   }
 }

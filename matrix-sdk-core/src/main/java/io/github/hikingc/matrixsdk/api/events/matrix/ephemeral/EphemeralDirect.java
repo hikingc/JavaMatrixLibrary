@@ -33,4 +33,8 @@ import java.util.Map;
 /// @param directs this field is the mapping of user ID to a list of room IDs of the ‘direct’ rooms
 ///   for that user ID.
 public record EphemeralDirect(@JsonValue Map<UserID, List<String>> directs)
-    implements EphemeralContent {}
+    implements EphemeralContent {
+  public EphemeralDirect {
+    directs = Map.copyOf(directs);
+  }
+}

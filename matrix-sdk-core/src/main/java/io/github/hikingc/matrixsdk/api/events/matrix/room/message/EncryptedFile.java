@@ -13,4 +13,8 @@ import java.util.Map;
 ///   Clients MUST support the SHA-256 hash, which uses the key sha256.
 /// @param v version of the encrypted attachment’s protocol. Must be v2.
 /// @see <a href="https://spec.matrix.org/latest/client-server-api/#extensions-to-mroommessage-msgtypes">Specification details over this extension</a>
-public record EncryptedFile(String url, JWK key, String iv, Map<String, String> hashes, String v) {}
+public record EncryptedFile(String url, JWK key, String iv, Map<String, String> hashes, String v) {
+  public EncryptedFile {
+    hashes = Map.copyOf(hashes);
+  }
+}

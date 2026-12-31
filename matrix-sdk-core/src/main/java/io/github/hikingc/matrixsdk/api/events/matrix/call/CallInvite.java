@@ -48,6 +48,9 @@ public record CallInvite(
     @JsonProperty(required = true) Offer offer,
     @Nullable Map<String, StreamMetadata> sdpStreamMetadata)
     implements MessageEventContent, CallEvent {
+  public CallInvite {
+    if (sdpStreamMetadata != null) sdpStreamMetadata = Map.copyOf(sdpStreamMetadata);
+  }
 
   /// A session descriptor for [CallInvite#offer()]
   ///
