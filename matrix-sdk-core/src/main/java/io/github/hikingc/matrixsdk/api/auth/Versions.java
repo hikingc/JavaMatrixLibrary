@@ -27,4 +27,8 @@ import org.jspecify.annotations.NonNull;
 /// @param versions the supported versions.
 public record Versions(
     Map<String, Boolean> unstableFeatures,
-    @NonNull @JsonProperty(required = true) List<String> versions) {}
+    @NonNull @JsonProperty(required = true) List<String> versions) {
+  public Versions {
+    if (unstableFeatures != null) unstableFeatures = Map.copyOf(unstableFeatures);
+  }
+}

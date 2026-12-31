@@ -50,6 +50,11 @@ public record RoomPowerLevels(
     Map<UserID, Integer> users,
     Integer usersDefault)
     implements StateEventContent {
+  public RoomPowerLevels {
+    if (events != null) events = Map.copyOf(events);
+    if (users != null) users = Map.copyOf(users);
+  }
+
   /// Power level object map about notification types.
   ///
   /// @param room the level required to trigger a @room notification. Defaults to 50 if unspecified.
@@ -58,6 +63,10 @@ public record RoomPowerLevels(
       Integer room,
       Map<String, Object> otherProperties // this type of payload is used in UserProfile too.
       ) {
+    public Notifications {
+      if (otherProperties != null) otherProperties = Map.copyOf(otherProperties);
+    }
+
     /// Deserialization helper to accommodate additional unknown fields.
     ///
     /// @param raw input key-values from a response.
@@ -66,7 +75,7 @@ public record RoomPowerLevels(
     public static Notifications of(Map<String, Object> raw) {
       Map<String, Object> copy = new HashMap<>(raw);
       Integer room = (Integer) copy.remove("room");
-      return new Notifications(room, Map.copyOf(copy));
+      return new Notifications(room, copy);
     }
   }
 }

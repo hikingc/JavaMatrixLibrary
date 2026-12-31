@@ -71,6 +71,10 @@ public record CallNegotiate(
     @JsonProperty(required = true) Integer lifetime,
     @Nullable Map<String, StreamMetadata> sdpStreamMetadata)
     implements MessageEventContent, CallEvent {
+  public CallNegotiate {
+    if (sdpStreamMetadata != null) sdpStreamMetadata = Map.copyOf(sdpStreamMetadata);
+  }
+
   /// A session descriptor for [CallNegotiate#description()()]
   ///
   /// @param sdp the SDP text of the session description.

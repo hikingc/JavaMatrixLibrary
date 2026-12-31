@@ -29,6 +29,10 @@ import java.util.Map;
 ///   receipt itself.
 public record EphemeralReceipt(@JsonValue Map<EventID, EventReceipts> receipts)
     implements EphemeralContent {
+  public EphemeralReceipt {
+    receipts = Map.copyOf(receipts);
+  }
+
   /// Information about receipts.
   ///
   /// @param mRead a collection of users who have sent `m.read` receipts for this event. The string
@@ -38,7 +42,12 @@ public record EphemeralReceipt(@JsonValue Map<EventID, EventReceipts> receipts)
   ///   current user’s ID.
   public record EventReceipts(
       @JsonProperty("m.read") Map<UserID, Receipt> mRead,
-      @JsonProperty("m.read.private") Map<UserID, Receipt> mReadPrivate) {}
+      @JsonProperty("m.read.private") Map<UserID, Receipt> mReadPrivate) {
+    public EventReceipts {
+      if (mRead != null) mRead = Map.copyOf(mRead);
+      if (mReadPrivate != null) mReadPrivate = Map.copyOf(mReadPrivate);
+    }
+  }
 
   /// Information about the receipt
   ///

@@ -76,6 +76,12 @@ public record Sync(
       Map<String, JoinedRoom> join,
       Map<String, KnockedRoom> knock,
       Map<String, LeftRoom> leave) {
+    public Rooms {
+      if (invite != null) invite = Map.copyOf(invite);
+      if (join != null) join = Map.copyOf(join);
+      if (knock != null) knock = Map.copyOf(knock);
+      if (leave != null) leave = Map.copyOf(leave);
+    }
 
     /// A room the client has been invited to but not yet joined.
     ///
@@ -108,6 +114,11 @@ public record Sync(
         Timeline timeline,
         UnreadNotificationCounts unreadNotifications,
         Map<String, ThreadNotificationCounts> unreadThreadNotifications) {
+      public JoinedRoom {
+        if (unreadThreadNotifications != null) {
+          unreadThreadNotifications = Map.copyOf(unreadThreadNotifications);
+        }
+      }
 
       /// A batch of ephemeral events for a joined room.
       ///

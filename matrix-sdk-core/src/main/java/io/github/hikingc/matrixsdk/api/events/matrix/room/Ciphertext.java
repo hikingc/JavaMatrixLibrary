@@ -18,5 +18,9 @@ public sealed interface Ciphertext permits Ciphertext.Megolm, Ciphertext.Olm {
   ///
   /// @param ciphertexts a map from the recipient Curve25519 identity key to ciphertext information,
   ///   in the case of an Olm event.
-  record Olm(Map<String, CiphertextInfo> ciphertexts) implements Ciphertext {}
+  record Olm(Map<String, CiphertextInfo> ciphertexts) implements Ciphertext {
+    public Olm {
+      ciphertexts = Map.copyOf(ciphertexts);
+    }
+  }
 }

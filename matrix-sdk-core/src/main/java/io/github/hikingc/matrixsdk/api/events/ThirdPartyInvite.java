@@ -18,6 +18,7 @@ package io.github.hikingc.matrixsdk.api.events;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.hikingc.matrixsdk.api.identifiers.UserID;
 import java.util.Map;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.NullMarked;
 
 /// @param displayName a name which can be displayed to represent the user instead of their
@@ -44,5 +45,11 @@ public record ThirdPartyInvite(
   public record SignedThirdPartyInvite(
       @JsonProperty(required = true) UserID mxid,
       @JsonProperty(required = true) Map<String, Map<String, String>> signatures,
-      @JsonProperty(required = true) String token) {}
+      @JsonProperty(required = true) String token) {
+    public SignedThirdPartyInvite {
+      signatures =
+          signatures.entrySet().stream()
+              .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, e -> Map.copyOf(e.getValue())));
+    }
+  }
 }

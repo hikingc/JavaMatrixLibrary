@@ -12,12 +12,17 @@ import java.util.Map;
 public record PolicyServerInformation(
         @JsonProperty(value = "public_keys", required = true) Map<String, String> publicKeys,
         Map<String, Object> extraFields) {
+    public PolicyServerInformation {
+        publicKeys = Map.copyOf(publicKeys);
+        if (extraFields != null) extraFields = Map.copyOf(extraFields);
+    }
+
     /// Deserialization helper to accommodate additional public key fields.
     ///
     /// @param publicKeys extra fields.
     @JsonCreator
     private PolicyServerInformation(
             @JsonProperty(value = "public_keys", required = true) Map<String, String> publicKeys) {
-        this(Map.copyOf(publicKeys), Map.of());
+        this(publicKeys, Map.of());
     }
 }

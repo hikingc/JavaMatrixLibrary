@@ -29,4 +29,8 @@ public record KeyVerificationMac(
     @JsonProperty("m.relates_to") VerificationRelatesTo mRelatesTo,
     Map<String, String> mac,
     String transactionId)
-    implements MessageEventContent {}
+    implements MessageEventContent {
+  public KeyVerificationMac {
+    mac = Map.copyOf(mac);
+  }
+}
